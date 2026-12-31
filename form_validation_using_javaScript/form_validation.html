@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+    <style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #08cae4, #05a1ac);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.form-3d {
+    width: 350px;
+    padding: 35px;
+    background: linear-gradient(145deg, #ffffff, #d9e2f0);
+    border-radius: 20px;
+
+    box-shadow:
+        12px 12px 25px #7e25f1,
+        -8px -8px 20px #c4d6e9;
+
+    transform: perspective(1000px) rotateX(3deg);
+}
+
+.form-3d input[type="text"],
+.form-3d input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0 18px;
+
+    border: none;
+    outline: none;
+    border-radius: 10px;
+
+    background: #e8edf5;
+
+    box-shadow:
+        inset 4px 4px 8px #b8c1ce,
+        inset -4px -4px 8px #ffffff;
+
+    transition: 0.3s;
+}
+
+.form-3d input:focus {
+    box-shadow:
+        0 0 0 2px #3498db,
+        inset 2px 2px 5px #b8c1ce;
+}
+
+.form-3d input[type="submit"] {
+    width: 100%;
+    padding: 13px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: linear-gradient(145deg, #3498db, #1769aa);
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+
+    box-shadow: 5px 5px 10px #9aa6b5,
+                -3px -3px 8px #ffffff;
+
+    transition: 0.3s;
+}
+
+.form-3d input[type="submit"]:hover {
+    transform: translateY(-4px);
+    box-shadow: 7px 7px 15px #9aa6b5;
+}
+
+.form-3d input[type="submit"]:active {
+    transform: translateY(2px);
+}
+
+    </style>
+</head>
+<body>
+    <script>
+        function data(){
+
+        
+         var a=document.getElementById("n1").value;
+        var b=document.getElementById("n2").value;
+        var c=document.getElementById("n3").value;
+        var d=document.getElementById("n4").value;
+        var email=document.getElementById("email").value;
+
+        let Rexpr=new RegExp(/^\d/);
+        let RexprEmail=new RegExp(/^[\w]+@[a-z]+\.[a-z]{2,}$/);
+        if(a=="" || b=="" || c=="" || d==""){
+            alert("All fields are mendatory")
+            return false;
+        }
+        else if(Rexpr.test(a)){
+            alert("Please enter only alhabet ");
+            return false;
+
+        }
+        else if(!RexprEmail.test(email)){
+            alert("please enter valid email id ");
+            return false;
+        }
+        else if(b.length<10 || b.length>10){
+            alert("Number should be of 10 digit ! please enter valid Number ");
+            return false;
+
+        }
+        else if(isNaN(b)){
+            alert("only Number are allowed ! please enter valid Number");
+            return false;
+        }
+        else if(c!=d){
+           alert("Please enter same password");
+           return false;
+
+        }
+        else{
+            return true;
+        }
+        }
+        </script>
+       
+        
+
+        <form onsubmit="return data()" action="index.html" class="form-3d" >
+           UserId: <input type="text" id="n1"/> <br>
+           Email:<input type="text"  id="email"/><br>
+           Mobile:<input type="text" id="n2"/> <br>
+        Password: <input type="password" id="n3"/><br>
+        Comfirm Password: <input type="password" id="n4"/><br>
+        <input type="submit" value="Submit Your Data"/>
+            </form>
+    
+</body>
+</html>
+
